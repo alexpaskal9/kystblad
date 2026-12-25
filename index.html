@@ -40,9 +40,8 @@ $('launch').onclick=show;$('brand').onclick=()=>{show();home()};$('brand').title
 wheel.innerHTML=`<div id=scene><div id=world></div></div><div id=zoom><button id=minus aria-label="${tr('Zoom ut','Oddal')}">−</button><button id=fit aria-label="${tr('Hele treet','Całe drzewo')}">⛶</button><button id=plus aria-label="${tr('Zoom inn','Przybliż')}">+</button></div><div id=tip>${tr('Dra og zoom · Trykk på et navn','Przesuń i powiększ · Wybierz osobę')}</div>`;
 const view=$('scene'),world=$('world'),paint={sibling:'#b0dbfc',family:'#efd299',maybe:'#ffab85',step:'#f1b8f2',record:'#8dd5c9',missing:'#a6b5c1',separate:'#bcaddf',root:'#fbd598'},dash={family:'5 5',maybe:'14 9',step:'2 7',missing:'4 10'};
 let D=Math.PI/180;function weight(n){return kids(n).reduce((s,k)=>s+weight(k),0)||1}
-function layout(n,a,b,d,theta){n.d=d;n.angle=({3:180,4:55,5:-27,6:0,7:26})[n.id]??theta??(a+b)/2;let r=d*248;n.x=r*Math.cos(n.angle*D);n.y=.76*r*Math.sin(n.angle*D);let c=a;for(let child of kids(n)){let end=c+(b-a)*weight(child)/weight(n);layout(child,c,end,d+1);c=end}}
+function layout(n,a,b,d,theta){n.d=d;n.angle=({3:180,4:281,5:-27,6:0,7:26})[n.id]??theta??(a+b)/2;let r=d*248;n.x=r*Math.cos(n.angle*D);n.y=.76*r*Math.sin(n.angle*D);let c=a;for(let child of kids(n)){let end=c+(b-a)*weight(child)/weight(n);layout(child,c,end,d+1);c=end}}
 Object.assign(nodes[0],{x:0,y:0,d:0});layout(nodes[1],47,313,1,180);layout(nodes[2],-39,39,1,0);
-function extra(n,x,y,span){n.x=x;n.y=y;n.extra=true;kids(n).forEach((p,j)=>extra(p,x+(j-.5)*span,y-122,span/2))}Object.assign(nodes[4],{x:-244,y:-260});extra(loose,1590,-990,840);
 for(let n of valid.filter(x=>x.kin)){let p=nodes[n.child];Object.assign(n,{x:p.x,y:p.y+(n.id===104?-165:172),d:p.d,extra:true})}let rings='',lines='',cards='';for(let i=1;i<=Math.max(...valid.map(n=>n.d||0));i++)rings+=`<ellipse rx="${i*248}" ry="${i*248*.76}" stroke="#b9dedb23" stroke-width="1.6"/>`;
 let scale=1;for(let a of valid)for(let b of valid)if(a!==b)scale=Math.max(scale,Math.min(202/Math.abs(a.x-b.x),102/Math.abs(a.y-b.y)));
 for(let n of valid){n.x*=scale;n.y*=scale}
